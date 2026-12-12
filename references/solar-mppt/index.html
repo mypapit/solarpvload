@@ -1,0 +1,387 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solar PV and Load Calculation — Off-Grid Planning Tool</title>
+  <meta name="description" content="Calculate solar PV system sizes: panel power, battery bank, MPPT charge controller, and load. Get a live verdict and change-specific sizing advice for off-grid solar.">
+  <meta name="author" content="Mohammad Hafiz bin Ismail">
+  <meta name="keywords" content="solar PV, MPPT, charge controller, battery sizing, off-grid solar, load calculation, solar calculator">
+  <link rel="canonical" href="https://blog.mypapit.net/tools/solar-pv-mppt/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="mypapit GNU/Linux Blog">
+  <meta property="og:title" content="Solar PV and Load Calculation">
+  <meta property="og:description" content="Calculate solar PV system sizes: panel power, battery bank, MPPT charge controller, and load. Get a live verdict and change-specific sizing advice for off-grid solar.">
+  <meta property="og:url" content="https://blog.mypapit.net/tools/solar-pv-mppt/">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="DC.title" content="Solar PV and Load Calculation">
+  <meta name="DC.creator" content="Mohammad Hafiz bin Ismail">
+  <meta name="DC.subject" content="Solar PV sizing, MPPT charge controller, battery bank, off-grid solar, load calculation">
+  <meta name="DC.description" content="Interactive calculator for sizing solar PV systems: panel power, battery bank, MPPT charge controller, and daily load, with live verdict and advice.">
+  <meta name="DC.publisher" content="mypapit GNU/Linux Blog">
+  <meta name="DC.contributor" content="Mohammad Hafiz bin Ismail">
+  <meta name="DC.date" content="2026-08-14">
+  <meta name="DC.type" content="InteractiveResource">
+  <meta name="DC.format" content="text/html">
+  <meta name="DC.language" content="en">
+  <meta name="DC.rights" content="All rights reserved.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://blog.mypapit.net/tools/solar-pv-mppt/#software",
+      "name": "Solar PV and Load Calculation",
+      "alternateName": "PV + MPPT Sizing Calculator",
+      "description": "Interactive off-grid planning tool that sizes a solar PV system: panel power, battery bank, MPPT charge controller, and daily load, with a live verdict and change-specific advice.",
+      "url": "https://blog.mypapit.net/tools/solar-pv-mppt/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "en",
+      "softwareVersion": "1.0",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "MYR"
+      },
+      "featureList": [
+        "Solar array sizing",
+        "Battery bank sizing",
+        "MPPT charge controller sizing",
+        "Daily load calculation",
+        "Autonomy and recharge advice"
+      ],
+      "author": {
+        "@id": "https://blog.mypapit.net/about/#person"
+      },
+      "publisher": {
+        "@id": "https://blog.mypapit.net/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://blog.mypapit.net/#organization",
+      "name": "mypapit GNU/Linux Blog",
+      "url": "https://blog.mypapit.net"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://blog.mypapit.net/about/#person",
+      "name": "Mohammad Hafiz bin Ismail",
+      "alternateName": "mypapit",
+      "url": "https://blog.mypapit.net/about/",
+      "email": "mailto:mypapit@gmail.com",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://blog.mypapit.net/wp-content/profile/profile-hafiz-02.png"
+      },
+      "jobTitle": ["Researcher", "Academician", "Software Developer"],
+      "worksFor": {
+        "@type": "EducationalOrganization",
+        "name": "Universiti Teknologi MARA",
+        "alternateName": "UiTM",
+        "address": { "@type": "PostalAddress", "addressCountry": "MY" }
+      },
+      "affiliation": [
+        {
+          "@type": "Organization",
+          "name": "mypapit GNU/Linux Blog",
+          "url": "https://blog.mypapit.net"
+        },
+        {
+          "@type": "EducationalOrganization",
+          "name": "Universiti Teknologi MARA",
+          "alternateName": "UiTM",
+          "address": { "@type": "PostalAddress", "addressCountry": "MY" }
+        }
+      ],
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "Universiti Teknologi MARA"
+      },
+      "description": "Mohammad Hafiz bin Ismail, also known as mypapit, is a researcher and academician associated with Universiti Teknologi MARA, Malaysia. His work covers machine learning, deep learning, explainable artificial intelligence, mobile applications, web applications, IoT systems, and open source software.",
+      "sameAs": [
+        "https://cshafiz.com/",
+        "https://blog.mypapit.net/about/",
+        "https://www.linkedin.com/in/mypapit",
+        "https://www.scopus.com/authid/detail.uri?authorId=35810300000",
+        "https://www.webofscience.com/wos/author/record/2090813",
+        "https://scholar.google.com/citations?user=3_ideJoAAAAJ",
+        "https://orcid.org/0000-0001-5798-4926",
+        "https://ieeexplore.ieee.org/author/37402537300",
+        "https://www.researchgate.net/profile/Mohammad-Hafiz-Ismail",
+        "https://api.mypapit.net",
+        "https://phd.mypapit.net",
+        "https://x.com/mypapit",
+        "https://facebook.com/mypapit",
+        "https://github.com/mypapit",
+        "https://expert.uitm.edu.my/expert/mohammadhafiz"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <header class="masthead">
+    <p class="masthead__eyebrow">Off-grid planning tool</p>
+    <h1 class="masthead__title">Solar PV and Load Calculation</h1>
+    <p class="masthead__lead">Size the solar array, battery bank, and MPPT charge controller for a load — then read the verdict. Every figure updates as you type.</p>
+  </header>
+
+  <!-- Signature: live energy-flow schematic -->
+  <section class="schematic" aria-label="Energy flow: sun to panels to controller to battery to load">
+    <div class="node node--sun">
+      <div class="node__icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30">
+          <circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 4v4M16 24v4M4 16h4M24 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="node__name">SUN</span>
+      <span class="node__value" id="sc-sun">—</span>
+      <span class="node__sub">peak sun hours</span>
+    </div>
+    <div class="flow" aria-hidden="true">
+      <span class="flow__label">irradiance</span>
+      <span class="flow__line"></span>
+    </div>
+    <div class="node node--array">
+      <div class="node__icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30">
+          <rect x="3" y="9" width="26" height="14" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 9v14M13 9v14M18 9v14M23 9v14" stroke="currentColor" stroke-width="1"/>
+        </svg>
+      </div>
+      <span class="node__name">ARRAY</span>
+      <span class="node__value" id="sc-array">—</span>
+      <span class="node__sub">panel output</span>
+    </div>
+    <div class="flow" aria-hidden="true">
+      <span class="flow__label" id="sc-flow-mppt">—</span>
+      <span class="flow__line"></span>
+    </div>
+    <div class="node node--mppt">
+      <div class="node__icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30">
+          <rect x="5" y="7" width="22" height="18" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M16 7v18M5 16h22" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+          <path d="M12 12v8M20 12v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="node__name">MPPT</span>
+      <span class="node__value" id="sc-mppt">—</span>
+      <span class="node__sub">charge current</span>
+    </div>
+    <div class="flow" aria-hidden="true">
+      <span class="flow__label" id="sc-flow-load">—</span>
+      <span class="flow__line"></span>
+    </div>
+    <div class="node node--battery">
+      <div class="node__icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30">
+          <rect x="8" y="5" width="16" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M11 14v13M21 14v13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M11 17h10M11 21h10M11 25h10" stroke="currentColor" stroke-width="1"/>
+        </svg>
+      </div>
+      <span class="node__name">BATTERY</span>
+      <span class="node__value" id="sc-battery">—</span>
+      <span class="node__sub">usable energy</span>
+    </div>
+    <div class="flow" aria-hidden="true">
+      <span class="flow__label">discharge</span>
+      <span class="flow__line"></span>
+    </div>
+    <div class="node node--load">
+      <div class="node__icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30">
+          <path d="M18 4 8 18h6l-2 10 10-14h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="node__name">LOAD</span>
+      <span class="node__value" id="sc-load">—</span>
+      <span class="node__sub">daily demand</span>
+    </div>
+  </section>
+
+  <main class="layout">
+
+    <section class="inputs" aria-labelledby="inputs-head">
+      <div class="panel-title">
+        <h2 id="inputs-head">1 · Inputs</h2>
+        <button class="reset" type="button" id="btn-reset">Reset to defaults</button>
+      </div>
+
+      <div class="field-group">
+        <h3 class="group-head">Solar array</h3>
+        <label class="field" for="f-arrayW">
+          <span class="field__label">Panel power output</span>
+          <span class="field__ctrl" id="c-arrayW"><input id="f-arrayW" aria-describedby="e-arrayW" type="number" inputmode="decimal" min="15" max="100000" step="10" value="600"><span class="unit">W</span></span>
+          <span class="field__hint">Total nameplate power of the array (W<sub>p</sub>).</span>
+          <span class="field__error" id="e-arrayW" role="alert"></span>
+        </label>
+        <label class="field" for="f-sunHrs">
+          <span class="field__label">Peak sun hours</span>
+          <span class="field__ctrl" id="c-sunHrs"><input id="f-sunHrs" aria-describedby="e-sunHrs" type="number" inputmode="decimal" min="0.5" max="12" step="0.5" value="5"><span class="unit">h / day</span></span>
+          <span class="field__hint">Full-sun-equivalent hours for your location and season.</span>
+          <span class="field__error" id="e-sunHrs" role="alert"></span>
+        </label>
+      </div>
+
+      <div class="field-group">
+        <h3 class="group-head">Battery bank</h3>
+        <label class="field" for="f-battType">
+          <span class="field__label">Battery type</span>
+          <span class="field__ctrl"><select id="f-battType">
+            <option value="lifepo4" selected>Lithium (LiFePO₄)</option>
+            <option value="agm">AGM / Gel lead-acid</option>
+            <option value="flooded">Flooded lead-acid</option>
+          </select></span>
+          <span class="field__hint">Sets the usable depth of discharge.</span>
+        </label>
+        <label class="field" for="f-volt">
+          <span class="field__label">System voltage</span>
+          <span class="field__ctrl"><select id="f-volt">
+            <option value="12">12 V</option>
+            <option value="24" selected>24 V</option>
+            <option value="48">48 V</option>
+          </select></span>
+          <span class="field__hint">Nominal battery bank voltage.</span>
+        </label>
+        <label class="field" for="f-capAh">
+          <span class="field__label">Battery capacity</span>
+          <span class="field__ctrl" id="c-capAh"><input id="f-capAh" aria-describedby="e-capAh" type="number" inputmode="decimal" min="10" max="100000" step="10" value="200"><span class="unit">Ah</span></span>
+          <span class="field__hint">Total bank capacity at system voltage.</span>
+          <span class="field__error" id="e-capAh" role="alert"></span>
+        </label>
+      </div>
+
+      <div class="field-group">
+        <h3 class="group-head">Load</h3>
+        <label class="field" for="f-loadW">
+          <span class="field__label">Load wattage</span>
+          <span class="field__ctrl" id="c-loadW"><input id="f-loadW" aria-describedby="e-loadW" type="number" inputmode="decimal" min="5" max="100000" step="10" value="300"><span class="unit">W</span></span>
+          <span class="field__hint">Power drawn by the load when running.</span>
+          <span class="field__error" id="e-loadW" role="alert"></span>
+        </label>
+        <label class="field" for="f-loadHrs">
+          <span class="field__label">Load run hours</span>
+          <span class="field__ctrl" id="c-loadHrs"><input id="f-loadHrs" aria-describedby="e-loadHrs" type="number" inputmode="decimal" min="6" max="24" step="6" value="6"><span class="unit">h / day</span></span>
+          <span class="field__hint">Hours the load runs each day.</span>
+          <span class="field__error" id="e-loadHrs" role="alert"></span>
+        </label>
+        <label class="field" for="f-autonomy">
+          <span class="field__label">Standby days</span>
+          <span class="field__ctrl" id="c-autonomy"><input id="f-autonomy" aria-describedby="e-autonomy" type="number" inputmode="decimal" min="0" max="30" step="1" value="1"><span class="unit">days</span></span>
+          <span class="field__hint">Consecutive days the battery must support the load without sun.</span>
+          <span class="field__error" id="e-autonomy" role="alert"></span>
+        </label>
+      </div>
+
+      <div class="field-group">
+        <h3 class="group-head">Charge controller</h3>
+        <label class="field" for="f-mpptA">
+          <span class="field__label">MPPT rating</span>
+          <span class="field__ctrl" id="c-mpptA"><input id="f-mpptA" aria-describedby="e-mpptA" type="number" inputmode="decimal" min="1" max="500" step="5" value="40"><span class="unit">A</span></span>
+          <span class="field__hint">Controller output current rating at battery voltage.</span>
+          <span class="field__error" id="e-mpptA" role="alert"></span>
+        </label>
+        <label class="field" for="f-eff">
+          <span class="field__label">System efficiency</span>
+          <span class="field__ctrl" id="c-eff"><input id="f-eff" aria-describedby="e-eff" type="number" inputmode="decimal" min="0.5" max="0.99" step="0.01" value="0.80"><span class="unit">×</span></span>
+          <span class="field__hint">Planning derate for heat, dust, mismatch, and MPPT losses. 0.80 is typical.</span>
+          <span class="field__error" id="e-eff" role="alert"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="results" aria-labelledby="results-head">
+      <div class="panel-title">
+        <h2 id="results-head">2 · Results</h2>
+      </div>
+
+      <div class="verdict" id="verdict" data-sev="ok">
+        <span class="verdict__stamp" id="verdict-stamp">BALANCED</span>
+        <span class="verdict__note" id="verdict-note">Array, battery, and controller size for the demand.</span>
+      </div>
+
+      <dl class="metrics">
+        <div class="metric">
+          <dt>Daily generation</dt>
+          <dd class="mono" id="m-gen">—</dd>
+        </div>
+        <div class="metric">
+          <dt>Daily demand</dt>
+          <dd class="mono" id="m-demand">—</dd>
+        </div>
+        <div class="metric">
+          <dt>Net balance</dt>
+          <dd class="mono" id="m-net">—</dd>
+        </div>
+        <div class="metric">
+          <dt>Usable battery</dt>
+          <dd class="mono" id="m-battery">—</dd>
+        </div>
+        <div class="metric">
+          <dt>Autonomy covered</dt>
+          <dd class="mono" id="m-autonomy">—</dd>
+        </div>
+        <div class="metric">
+          <dt>Charge current</dt>
+          <dd class="mono" id="m-mppt">—</dd>
+        </div>
+      </dl>
+
+      <div class="gauge">
+        <div class="gauge__head"><span>Array covers demand</span><span class="mono" id="g-coverage-label">—</span></div>
+        <div class="gauge__track"><div class="gauge__fill" id="g-coverage"></div></div>
+      </div>
+      <div class="gauge">
+        <div class="gauge__head"><span>Autonomy (usable ÷ daily)</span><span class="mono" id="g-autonomy-label">—</span></div>
+        <div class="gauge__track"><div class="gauge__fill" id="g-autonomy"></div></div>
+      </div>
+      <div class="gauge">
+        <div class="gauge__head"><span>Controller utilization</span><span class="mono" id="g-util-label">—</span></div>
+        <div class="gauge__track"><div class="gauge__fill" id="g-util"></div></div>
+      </div>
+    </section>
+
+    <section class="advice" aria-labelledby="advice-head">
+      <div class="panel-title">
+        <h2 id="advice-head">3 · Advice</h2>
+      </div>
+      <ul class="advice-list" id="advice-list"></ul>
+    </section>
+
+    <section class="method" aria-labelledby="method-head">
+      <div class="panel-title">
+        <h2 id="method-head">Method</h2>
+      </div>
+      <dl class="formulas">
+        <div class="formula"><dt>Daily generation</dt><dd class="mono">array power × sun hours × efficiency</dd></div>
+        <div class="formula"><dt>Daily demand</dt><dd class="mono">load wattage × run hours</dd></div>
+        <div class="formula"><dt>Usable battery</dt><dd class="mono">capacity × voltage × depth of discharge</dd></div>
+        <div class="formula"><dt>Autonomy cover</dt><dd class="mono">usable battery ÷ daily demand</dd></div>
+        <div class="formula"><dt>Charge current</dt><dd class="mono">array power × 0.95 ÷ battery voltage</dd></div>
+      </dl>
+      <p class="method__note">Depth of discharge: LiFePO₄ 80%, AGM/Gel 60%, flooded lead-acid 50%. The tool assumes a single battery voltage and ignores panel Voc/Isc limits, temperature derating, and wiring losses — verify against your controller datasheet before buying.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>PV + MPPT sizing</span>
+    <span class="mono">planning tool · not a commissioning certificate</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
